@@ -84,9 +84,9 @@ class NerrorBuilder(tk.Tk):
 
             messagebox.showinfo("Сборка", "Компилируем EXE, подождите...")
             
-            # Запуск pyinstaller
+            # Запуск pyinstaller (через py -m, чтобы работало без PATH)
             try:
-                cmd = f"pyinstaller --onefile --noconsole --name {filename} {payload_file}"
+                cmd = f"py -m PyInstaller --onefile --noconsole --name {filename} {payload_file}"
                 subprocess.run(cmd, shell=True, check=True)
                 messagebox.showinfo("Успех", f"Файл {filename}.exe готов в папке dist!")
             except Exception as e:
