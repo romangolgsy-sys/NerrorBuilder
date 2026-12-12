@@ -1,4 +1,4 @@
-name: Build Nerror Builder
+name: Build Nerror C2
 
 on:
   push:
@@ -21,14 +21,18 @@ jobs:
     - name: Install dependencies
       run: |
         python -m pip install --upgrade pip
-        pip install pyinstaller pycryptodome requests psutil
+        pip install pyinstaller pyqt6
 
-    - name: Build Builder EXE
-      run: |
-        pyinstaller --onefile --noconsole builder.py
+    - name: Build Server
+      run: pyinstaller --onefile --noconsole Server/c2_server.py
 
-    - name: Upload Builder
+    - name: Build Client
+      run: pyinstaller --onefile --noconsole Client/rat_client.py
+
+    - name: Upload Artifacts
       uses: actions/upload-artifact@v4
       with:
-        name: NerrorBuilder
-        path: dist/builder.exe
+        name: Nerror-C2
+        path: |
+          dist/c2_server.exe
+          dist/rat_client.exe
